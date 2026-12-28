@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSM Terminal Settings</title>
+  <link rel="stylesheet" href="app.css?v=0.1.3-6-sudo2">
+</head>
+<body class="help-page">
+  <main class="help-shell">
+    <section class="help-section compact-section">
+      <div class="appearance-options">
+        <div class="font-setting">
+          <label class="helper-label" for="fontFamilySelect">Terminal font</label>
+          <select id="fontFamilySelect" class="font-select"></select>
+        </div>
+        <div class="font-setting">
+          <label class="helper-label" for="terminalThemeSelect">Theme</label>
+          <select id="terminalThemeSelect" class="font-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="font-setting">
+          <label class="helper-label" for="terminalTextColour">Text colour</label>
+          <div class="colour-control">
+            <input id="terminalTextColour" type="color">
+            <button id="resetTextColour" class="secondary-button" type="button" aria-label="Default text colour">Default</button>
+          </div>
+        </div>
+      </div>
+      <hr class="settings-divider">
+      <div class="status-row">
+        <span class="helper-label">Passwordless sudo</span>
+        <span id="sudoStatusBadge" class="sudo-badge">Unknown</span>
+      </div>
+      <p id="helpStatus" class="helper-note"></p>
+      <div id="enableSudoBlock" class="helper-block" hidden>
+        <p class="helper-note">To enable, run the following command on the system:</p>
+        <div class="command-row">
+          <code id="enableSudoCommand">/var/packages/dsm-terminal/scripts/enable_passwordless_sudo.sh</code>
+          <button class="icon-button copy-button" type="button" data-copy-target="enableSudoCommand" aria-label="Copy enable command">⧉</button>
+        </div>
+      </div>
+      <div id="disableSudoBlock" class="helper-block" hidden>
+        <p class="helper-note">To disable, run the following command on the system:</p>
+        <div class="command-row">
+          <code id="disableSudoCommand">/var/packages/dsm-terminal/scripts/disable_passwordless_sudo.sh</code>
+          <button class="icon-button copy-button" type="button" data-copy-target="disableSudoCommand" aria-label="Copy disable command">⧉</button>
+        </div>
+      </div>
+      <hr class="settings-divider">
+      <div class="logs-header">
+        <span class="helper-label">Logs</span>
+        <a class="secondary-button" href="logs.cgi?action=download" download="terminal.log">Download</a>
+      </div>
+      <pre id="authDiagnostic" class="log-preview" hidden></pre>
+      <pre id="logPreview" class="log-preview">Loading recent log lines...</pre>
+    </section>
+    <p class="helper-meta helper-meta-centered">
+      <a href="https://github.com/chrisjbawden/DSM-Terminal" target="_blank" rel="noopener noreferrer">Version 0.1.3-6</a>
+    </p>
+  </main>
+
+  <script src="appearance.js?v=0.1.3-6-appearance1"></script>
+  <script src="help.js?v=0.1.3-6-sudo2"></script>
+</body>
+</html>
